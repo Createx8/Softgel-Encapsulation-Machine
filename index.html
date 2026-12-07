@@ -1,1 +1,354 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Softgel Encapsulation Process Engineering &amp; Line Sizing Guide</title>
+  <meta name="description" content="Open engineering reference for pharmaceutical & nutraceutical softgel manufacturing: die roller output calculator, gelatin vs vegetarian (starch) parameters, and GMP drying specs." />
+  <meta name="keywords" content="softgel encapsulation machine, softgel manufacturing process, vegetarian softgel capsule machine, die roller capacity calculator, softgel tumble dryer specs" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --navy: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #f8fafc;
+      padding: 3.5rem 1.5rem;
+      border-bottom: 4px solid #14b8a6;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid #5eead4;
+      color: #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 2.05rem; line-height: 1.25; margin-bottom: 0.9rem; font-weight: 800; }
+    header p { color: #cbd5e1; max-width: 750px; font-size: 1.04rem; }
+    nav.toc {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      margin: -1.5rem auto 2rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.92rem;
+    }
+    nav.toc a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    h2 {
+      font-size: 1.42rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #f1f5f9;
+      color: var(--navy);
+    }
+    p { margin-bottom: 0.95rem; }
+    ul { margin: 0.5rem 0 1rem 1.35rem; }
+    li { margin-bottom: 0.45rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+    }
+    th { background: #f1f5f9; font-weight: 700; color: var(--navy); }
+    tr:nth-child(even) td { background: #fafafa; }
+    code {
+      background: var(--code-bg);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      color: var(--navy);
+    }
+    .calc-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 1.4rem;
+      margin: 1rem 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--navy);
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .calc-output {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+    .calc-output strong { color: var(--primary); font-size: 1.15rem; }
+    .callout {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.2rem 0;
+      font-size: 0.95rem;
+    }
+    a.ext-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a.ext-link:hover { color: var(--primary-dark); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 2rem 1rem 3rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Softgel Encapsulation Process Engineering & Line Sizing Guide",
+    "description": "Engineering reference for rotary die softgel encapsulation output sizing, gelatin vs plant-based starch shell parameters, and GMP drying workflows.",
+    "proficiencyLevel": "Expert",
+    "keywords": "softgel encapsulation, rotary die sizing, vegetarian softgel, GMP pharmaceutical equipment"
+  }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="badge">Pharmaceutical &amp; Nutraceutical Process Reference</span>
+    <h1>Softgel Encapsulation Process Engineering &amp; Line Sizing Guide</h1>
+    <p>Technical specifications for rotary die sizing, servo-driven dosing accuracy (±0.5%), bovine/fish gelatin vs. plant-based starch shell parameters, and inline dehumidified tumble drying.</p>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="toc" aria-label="Table of Contents">
+    <a href="#calculator">1. Die Roller Output Calculator</a>
+    <a href="#scale-matrix">2. R&amp;D to Commercial Scale Matrix</a>
+    <a href="#shell-formulation">3. Gelatin vs. Vegetarian Shell Specs</a>
+    <a href="#troubleshooting">4. Seam &amp; Drying Troubleshooting</a>
+  </nav>
+
+  <section id="calculator">
+    <h2>1. Interactive Die Roller Capacity &amp; Line Sizing Estimator</h2>
+    <p>Rotary die output depends on die roller width (4&Prime;, 6&Prime;, or 10&Prime;), capsule size (e.g., #8 Oval or #20 Oblong), and die speed (RPM). Estimate hourly and shift throughput below:</p>
+
+    <div class="calc-box">
+      <div class="calc-grid">
+        <div>
+          <label for="dieSize">Die Roller Width</label>
+          <select id="dieSize" onchange="calcOutput()">
+            <option value="4">4-Inch (Ø80 × 100 mm — R&amp;D / Lab)</option>
+            <option value="6">6-Inch (Ø100 × 150 mm — Pilot / Mid-Scale)</option>
+            <option value="10" selected>10-Inch (Ø150 × 250 mm — Commercial)</option>
+          </select>
+        </div>
+        <div>
+          <label for="capType">Capsule Shape &amp; Size</label>
+          <select id="capType" onchange="calcOutput()">
+            <option value="1.35">#5 Oval / Small Round (~300 mg)</option>
+            <option value="1.0" selected>#10 Oval / #12 Oblong (~600–750 mg)</option>
+            <option value="0.72">#20 Oblong / Large Fish Oil (~1,000–1,200 mg)</option>
+          </select>
+        </div>
+        <div>
+          <label for="rpm">Operating Speed (RPM)</label>
+          <input type="number" id="rpm" value="6" min="1" max="8" step="0.5" oninput="calcOutput()" />
+        </div>
+      </div>
+      <div class="calc-output">
+        <div>Estimated Hourly Output:<br /><strong id="hourlyOut">171,400 capsules/hr</strong></div>
+        <div>16-Hour Two-Shift Output:<br /><strong id="shiftOut">2,742,400 capsules/day</strong></div>
+        <div>Recommended Equipment Class:<br /><strong id="recClass">10&Prime; Commercial Servo Line</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scale-matrix">
+    <h2>2. Equipment Scale Selection: R&amp;D Lab to High-Speed Production</h2>
+    <p>When scaling from clinical or stability batches to commercial nutraceutical and pharmaceutical runs, selecting the right <a href="https://softgelmc.com/product-category/softgel-encapsulation-machine/" class="ext-link" target="_blank" rel="noopener">softgel encapsulation machine</a> architecture avoids expensive die re-tooling:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Production Tier</th>
+          <th>Die Roller Dimension</th>
+          <th>Drive &amp; Dosing Control</th>
+          <th>Max Output (at 7 RPM)</th>
+          <th>Typical Drying Setup</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>R&amp;D / Lab Formulation</strong></td>
+          <td><code>Ø80 × 100 mm (4&Prime;)</code></td>
+          <td>Gear / Precision Micro-Plunger</td>
+          <td>~25,000 – 45,000 caps/hr</td>
+          <td>1–2 Section Tumble Dryer + Static Trays</td>
+        </tr>
+        <tr>
+          <td><strong>Pilot &amp; Mid-Scale</strong></td>
+          <td><code>Ø100 × 150 mm (6&Prime;)</code></td>
+          <td>Servo-Driven Timing &amp; Wedge</td>
+          <td>~75,000 – 110,000 caps/hr</td>
+          <td>3–4 Section Tumble Dryer + Dehumidified Room</td>
+        </tr>
+        <tr>
+          <td><strong>Commercial High-Speed</strong></td>
+          <td><code>Ø150 × 250 mm (10&Prime;)</code></td>
+          <td>Full Servo (<code>±0.5%</code> fill accuracy, 20 plungers)</td>
+          <td>Up to <code>200,000 caps/hr</code></td>
+          <td>Inline Multi-Stage Dehumidified Tumble Drying Line</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Throughput &amp; Automation Benchmark:</strong> Modern <a href="https://softgelmc.com/product/jl-250iii-softgel-machine/" class="ext-link" target="_blank" rel="noopener">10-inch servo-driven softgel encapsulator</a> systems pair 20-plunger injection pumps (0–2 ml single plunger range, <code>±0.5%</code> accuracy) with automated ribbon thickness feedback and inline dehumidified tumble dryers to cut final drying time from 48 hours down to under 24 hours.
+    </div>
+  </section>
+
+  <section id="shell-formulation">
+    <h2>3. Animal Gelatin vs. Plant-Based (Vegetarian) Shell Parameters</h2>
+    <p>Plant-based softgels (modified tapioca/corn starch + carrageenan) require tighter thermal control than bovine or fish gelatin because starch-carrageenan gels set rapidly without chemical cross-linking:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Process Parameter</th>
+          <th>Standard Gelatin (150–200 Bloom)</th>
+          <th>Vegetarian Shell (Starch / Carrageenan)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Melting Tank Temperature</strong></td>
+          <td><code>60°C – 65°C</code> (vacuum deaeration)</td>
+          <td><code>85°C – 95°C</code> (high-shear dispersion)</td>
+        </tr>
+        <tr>
+          <td><strong>Service Tank Holding Temp</strong></td>
+          <td><code>55°C – 60°C</code></td>
+          <td><code>70°C – 78°C</code> (insulated heated hoses required)</td>
+        </tr>
+        <tr>
+          <td><strong>Casting Drum Cooling Temp</strong></td>
+          <td><code>13°C – 16°C</code></td>
+          <td><code>18°C – 24°C</code> (prevents premature embrittlement)</td>
+        </tr>
+        <tr>
+          <td><strong>Injection Wedge Temperature</strong></td>
+          <td><code>37°C – 41°C</code></td>
+          <td><code>48°C – 56°C</code> (higher thermal energy for seam fusion)</td>
+        </tr>
+        <tr>
+          <td><strong>Shell Moisture (Finished)</strong></td>
+          <td><code>6% – 9%</code></td>
+          <td><code>8% – 11%</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Because starch-based shells require elevated wedge temperatures and split-type heated melting tanks, facilities developing vegan omega-3 or phytosterol capsules typically validate formulations first on a dedicated <a href="https://softgelmc.com/product/rd-vegetarian-softgel-capsule-machine/" class="ext-link" target="_blank" rel="noopener">vegetarian softgel capsule machine</a> before scaling to 10-inch production lines.</p>
+  </section>
+
+  <section id="troubleshooting">
+    <h2>4. Common Encapsulation &amp; Seam Integrity Troubleshooting</h2>
+    <ul>
+      <li><strong>Thin or Leaking Seams:</strong> Increase injection wedge temperature in <code>1.0°C</code> increments, verify left/right ribbon thickness variance is within <code>±0.02 mm</code>, and inspect die roller land width for wear.</li>
+      <li><strong>Air Bubbles Inside Capsule:</strong> Extend vacuum deaeration cycle in the gelatin/medicine service tanks (<code>-0.08 to -0.09 MPa</code>) and check check-valve seating on the medicine pump plungers.</li>
+      <li><strong>Case Hardening / Dimpling in Dryer:</strong> Avoid dropping drying room relative humidity below <code>18% RH</code> during the first 4 hours; rapid surface skinning traps internal moisture and causes deformation.</li>
+      <li><strong>Cross-Linking with Aldehyde Fills:</strong> For botanical extracts containing trace aldehydes, switch from standard Type B bovine gelatin to succinylated gelatin or a starch-carrageenan vegetarian shell.</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <p>Open Process Engineering Reference for Softgel Formulation &amp; GMP Line Design.</p>
+</footer>
+
+<script>
+  function calcOutput() {
+    const die = document.getElementById('dieSize').value;
+    const capFactor = parseFloat(document.getElementById('capType').value);
+    const rpm = Math.max(1, Math.min(8, parseFloat(document.getElementById('rpm').value) || 6));
+
+    // Baseline outputs at 7 RPM for #10 Oval
+    const baseAt7Rpm = die === '4' ? 42000 : (die === '6' ? 95000 : 200000);
+    const hourly = Math.round((baseAt7Rpm * (rpm / 7) * capFactor) / 100) * 100;
+    const shift = hourly * 16;
+
+    const classLabel = die === '4'
+      ? '4″ R&D / Lab Unit (e.g., JL-75 / JL-100II)'
+      : (die === '6' ? '6″ Pilot Servo Line (e.g., JL-150III)' : '10″ Commercial Servo Line (e.g., JL-250III)');
+
+    document.getElementById('hourlyOut').textContent = hourly.toLocaleString() + ' capsules/hr';
+    document.getElementById('shiftOut').textContent = shift.toLocaleString() + ' capsules/day';
+    document.getElementById('recClass').textContent = classLabel;
+  }
+  calcOutput();
+</script>
+
+</body>
+</html>
