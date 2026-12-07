@@ -3,7 +3,7 @@
 
 An open-source technical reference and interactive output calculator for pharmaceutical, nutraceutical, and biotech process engineers designing rotary die softgel manufacturing lines.
 
-👉 **Live Interactive Calculator & Guide:** `[https://createx8.github.io/Softgel-Encapsulation-Machine/]`
+👉 **Live Interactive Calculator & Guide:** `[https://createx8.github.io/Softgel-Encapsulation-Machine/](https://createx8.github.io/Softgel-Encapsulation-Machine/)`
 
 ---
 
